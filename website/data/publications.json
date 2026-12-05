@@ -1,0 +1,371 @@
+[
+  {
+    "slug": "atomic_sites_ultramicroscopy26",
+    "type": "article",
+    "year": 2026,
+    "month": "March",
+    "title": "Automated Atomic Site Determination by Four-Dimensional Scanning Transmission Electron Microscopy Data Analytics",
+    "authors": [
+      "Francisco Fernandez-Canizares",
+      "Javier Rodríguez Vázquez",
+      "Rafael V. Ferreira",
+      "Isabel Tenreiro",
+      "Alberto Rivera-Calzada",
+      "Amalia Fernando-Saavedra",
+      "Miguel A. Sanchez-Garcia",
+      "Yong Xie",
+      "Andres Castellanos-Gomez",
+      "Maria Varela",
+      "Gabriel Sánchez-Santolino"
+    ],
+    "venue": "Ultramicroscopy",
+    "volume": "281",
+    "pages": "114303",
+    "doi": "10.1016/j.ultramic.2025.114303",
+    "links": {
+      "source": "https://www.sciencedirect.com/science/article/pii/S0304399125002013"
+    },
+    "date": "2026-03-01",
+    "abstract": "A data-driven pipeline for automatically detecting atomic columns in 4D-STEM data. It combines dimensionality reduction with cascaded clustering and is evaluated across materials with different structures and atomic compositions."
+  },
+  {
+    "slug": "flatbed_scanner25",
+    "type": "article",
+    "year": 2025,
+    "month": "March",
+    "title": "Single-image Reflectance and Transmittance Estimation from Any Flatbed Scanner",
+    "authors": [
+      "Carlos Rodríguez-Pardo",
+      "David Pascual-Hernández",
+      "Javier Rodríguez Vázquez",
+      "Jorge Lopez-Moreno",
+      "Elena Garces"
+    ],
+    "venue": "Computers & Graphics",
+    "volume": "127",
+    "pages": "104186",
+    "doi": "10.1016/j.cag.2025.104186",
+    "links": {
+      "source": "https://www.sciencedirect.com/science/article/pii/S0097849325000251",
+      "project": "https://www.mslab.es/projects/Delighting/",
+      "pdf": "https://burjcdigital.urjc.es/server/api/core/bitstreams/41898663-8024-4d31-b056-34e7163f180d/content",
+      "supplement": "https://www.mslab.es/projects/Delighting/"
+    },
+    "date": "2025-03-01",
+    "abstract": "Flatbed scanners have emerged as promising devices for high-resolution, single-image material capture. However, existing approaches assume specific capture conditions that limit their scalability. This work introduces a method inspired by intrinsic image decomposition that removes shading and specularity, enabling material capture with standard flatbed scanners. It also extends single-image reflectance capture with opacity and transmittance estimation, key components of full material appearance for thin-layer materials such as fabrics."
+  },
+  {
+    "slug": "phd_thesis24",
+    "type": "phdthesis",
+    "year": 2024,
+    "month": "May",
+    "title": "Adaptive Learning with Weak Supervision for Robotic Perception",
+    "authors": [
+      "Javier Rodríguez Vázquez"
+    ],
+    "venue": "Universidad Politécnica de Madrid",
+    "doi": "10.20868/UPM.thesis.81506",
+    "links": {
+      "source": "https://oa.upm.es/81506/"
+    },
+    "date": "2024-05-31",
+    "abstract": "This doctoral thesis studies weak supervision, adaptive learning, and robotic perception as practical approaches for reducing data requirements and improving the applicability of deep learning to real-world systems."
+  },
+  {
+    "slug": "realtime_sensors23",
+    "type": "article",
+    "year": 2024,
+    "month": "January",
+    "title": "Real-Time Object Detection for Autonomous Solar Farm Inspection via UAVs",
+    "authors": [
+      "Javier Rodríguez Vázquez",
+      "Inés Prieto-Centeno",
+      "Miguel Fernández-Cortizas",
+      "David Pérez-Saura",
+      "Martin Molina",
+      "Pascual Campoy"
+    ],
+    "venue": "Sensors",
+    "volume": "24",
+    "number": "3",
+    "pages": "777",
+    "doi": "10.3390/s24030777",
+    "links": {
+      "pdf": "https://www.mdpi.com/1424-8220/24/3/777"
+    },
+    "date": "2024-01-25",
+    "abstract": "Robotic missions for solar farm inspection demand agile and precise object detection strategies. This paper introduces an innovative keypoint-based object detection framework specifically designed for real-time solar farm inspections with UAVs. Moving away from conventional bounding box or segmentation methods, our technique focuses on detecting the vertices of solar panels, which provides a richer granularity than traditional approaches. Drawing inspiration from CenterNet, our architecture is optimized for embedded platforms like the NVIDIA AGX Jetson Orin, achieving close to 60 FPS at a resolution of 1024 ×1376 pixels, thus outperforming the camera’s operational frequency. Such a real-time capability is essential for efficient robotic operations in time-critical industrial asset inspection environments. The design of our model emphasizes reduced computational demand, positioning it as a practical solution for real-world deployment. Additionally, the integration of active learning strategies promises a considerable reduction in annotation efforts and strengthens the model’s operational feasibility. In summary, our research emphasizes the advantages of keypoint-based object detection, offering a practical and effective approach for real-time solar farm inspections with UAVs."
+  },
+  {
+    "slug": "lgm_icuas24",
+    "type": "inproceedings",
+    "year": 2024,
+    "month": "",
+    "title": "Local Gaussian Modifiers (LGMs): UAV Dynamic Trajectory Generation for Onboard Computation",
+    "authors": [
+      "Miguel Fernández-Cortizas",
+      "David Pérez-Saura",
+      "Rafael Pérez-Segui",
+      "Javier Rodríguez Vázquez",
+      "Juan S. Cely",
+      "Pascual Campoy"
+    ],
+    "venue": "2024 International Conference on Unmanned Aircraft Systems (ICUAS)",
+    "pages": "1101–1108",
+    "doi": "10.1109/ICUAS60882.2024.10556985",
+    "links": {
+      "preprint": "https://arxiv.org/abs/2305.03444"
+    },
+    "date": "2024-01-01",
+    "abstract": "A lightweight trajectory-modification method for agile UAVs that adapts computationally expensive trajectories onboard when full replanning is not feasible within the available time."
+  },
+  {
+    "slug": "domainadaptation_remotesensing23",
+    "type": "article",
+    "year": 2023,
+    "month": "March",
+    "title": "Overcoming Domain Shift in Neural Networks for Accurate Plant Counting in Aerial Images",
+    "authors": [
+      "Javier Rodríguez Vázquez",
+      "Miguel Fernández-Cortizas",
+      "David Pérez-Saura",
+      "Martin Molina",
+      "Pascual Campoy"
+    ],
+    "venue": "Remote Sensing",
+    "volume": "15",
+    "number": "6",
+    "pages": "1700",
+    "doi": "10.3390/rs15061700",
+    "links": {
+      "pdf": "https://www.mdpi.com/2072-4292/15/6/1700"
+    },
+    "date": "2023-03-22",
+    "abstract": "This paper presents a novel semi-supervised approach for accurate counting and localization of tropical plants in aerial images that can work in new visual domains in which the available data are not labeled. Our approach uses deep learning and domain adaptation, designed to handle domain shifts between the training and test data, which is a common challenge in this agricultural applications. This method uses a source dataset with annotated plants and a target dataset without annotations and adapts a model trained on the source dataset to the target dataset using unsupervised domain alignment and pseudolabeling. The experimental results show the effectiveness of this approach for plant counting in aerial images of pineapples under significative domain shift, achieving a reduction up to 97% in the counting error (1.42 in absolute count) when compared to the supervised baseline (48.6 in absolute count)."
+  },
+  {
+    "slug": "zenithal_neuralnetworks22",
+    "type": "article",
+    "year": 2022,
+    "month": "January",
+    "title": "Zenithal isotropic object counting by localization using adversarial training",
+    "authors": [
+      "Javier Rodríguez Vázquez",
+      "Adrián Alvarez-Fernandez",
+      "Martin Molina",
+      "Pascual Campoy"
+    ],
+    "venue": "Neural Networks",
+    "volume": "145",
+    "pages": "155–163",
+    "doi": "10.1016/j.neunet.2021.10.010",
+    "links": {},
+    "date": "2022-01-01",
+    "abstract": "Counting objects in images is a very time-consuming task for humans that yields to errors caused by repetitiveness and boredom. In this paper, we present a novel object counting method that, unlike most of the recent works that focus on the regression of a density map, performs the counting procedure by localizing each single object. This key difference allows us to provide not only an accurate count but the position of every counted object, information that can be critical in some areas such as precision agriculture. The method is designed in two steps: first, a CNN is in charge of mapping arbitrary objects to blob-like structures. Then, using a Laplacian of Gaussian (LoG) filter, we are able to gather the position of all detected objects. We also propose a semi-adversarial training procedure that, combined with the former design, improves the result by a large margin. After evaluating the method on two public benchmarks of isometric objects, we stay on par with the state of the art while being able to provide extra position information."
+  },
+  {
+    "slug": "drone_racing22",
+    "type": "article",
+    "year": 2022,
+    "month": "January",
+    "title": "Framework and Evaluation Methodology for Autonomous Drone Racing",
+    "authors": [
+      "Miguel Fernández-Cortizas",
+      "David Pérez-Saura",
+      "Pablo Santamaría",
+      "Javier Rodríguez Vázquez",
+      "Martin Molina",
+      "Pascual Campoy"
+    ],
+    "venue": "Unmanned Systems",
+    "volume": "10",
+    "number": "4",
+    "pages": "355–367",
+    "doi": "10.1142/S2301385022410035",
+    "links": {
+      "pdf": "https://www.imavs.org/papers/2021/5.pdf"
+    },
+    "date": "2022-01-01",
+    "abstract": "Autonomous drone racing presents demanding challenges in perception, localization, navigation, and high-speed control. This work proposes a complete architecture and evaluation methodology based on the open-source Aerostack framework. The system and its individual algorithms are evaluated through both simulated experiments and real flights on an indoor racing circuit using different configurations."
+  },
+  {
+    "slug": "mbzirc_fieldrobotics20",
+    "type": "article",
+    "year": 2022,
+    "month": "January",
+    "title": "Autonomous Aerial Robot for High-Speed Search and Intercept Applications",
+    "authors": [
+      "Alejandro Rodríguez-Ramos",
+      "Adrián Alvarez-Fernandez",
+      "Hriday Bavle",
+      "Javier Rodríguez Vázquez",
+      "Liang Lu",
+      "Miguel Fernández-Cortizas",
+      "Ramón Suarez",
+      "Alberto Rodelgo",
+      "Carlos Santos",
+      "Martin Molina",
+      "Luis Merino",
+      "Fernando Caballero",
+      "Pascual Campoy"
+    ],
+    "venue": "Field Robotics",
+    "volume": "2",
+    "number": "1",
+    "pages": "1320–1350",
+    "doi": "10.55417/fr.2022044",
+    "links": {
+      "pdf": "https://arxiv.org/pdf/2112.05465.pdf",
+      "video": "https://vimeo.com/399405150",
+      "project": "/project/mbzirc/"
+    },
+    "date": "2022-01-01",
+    "abstract": "In recent years, high-speed navigation and environment interaction in the context of aerial robotics has become a field of interest for several academic and industrial research studies. In particular, Search and Intercept (SaI) applications for aerial robots pose a compelling research area due to their potential usability in several environments. Nevertheless, SaI tasks involve a challenging development regarding sensory weight, on-board computation resources, actuation design and algorithms for perception and control, among others. In this work, a fully-autonomous aerial robot for high-speed object grasping has been proposed. As an additional sub-task, our system is able to autonomously pierce balloons located in poles close to the surface. Our first contribution is the design of the aerial robot at an actuation and sensory level consisting of a novel gripper design with additional sensors enabling the robot to grasp objects at high speeds. The second contribution is a complete software framework consisting of perception, state estimation, motion planning, motion control and mission control in order to rapid- and robustly perform the autonomous grasping mission. Our approach has been validated in a challenging international competition and has shown outstanding results, being able to autonomously search, follow and grasp a moving object at 6 m/s in an outdoor environment."
+  },
+  {
+    "slug": "indoor_semantic_slam21",
+    "type": "inproceedings",
+    "year": 2021,
+    "month": "November",
+    "title": "Indoor Visual Semantic SLAM Improves VIO and RGBD for Narrow Space Navigation",
+    "authors": [
+      "Andrés Solares Jurado",
+      "Germán Andrés Di Fonzo",
+      "Rafael Pérez",
+      "Hriday Bavle",
+      "Miguel Fernández-Cortizas",
+      "Javier Rodríguez Vázquez",
+      "Guillermo Robledo",
+      "Pascual Campoy"
+    ],
+    "venue": "12th International Micro Air Vehicle Conference (IMAV)",
+    "pages": "196–203",
+    "links": {
+      "pdf": "https://www.imavs.org/papers/2021/25.pdf",
+      "source": "https://www.imavs.org/imav2021-proceedings/"
+    },
+    "date": "2021-11-17",
+    "abstract": "A lightweight semantic SLAM approach for aerial robots operating in narrow, GNSS-denied environments. The system combines visual odometry or visual-inertial odometry with high-level object detections from an OAK-D RGB-D sensor."
+  },
+  {
+    "slug": "innatention_access20",
+    "type": "article",
+    "year": 2020,
+    "month": "June",
+    "title": "Adaptive Inattentional Framework for Video Object Detection With Reward-Conditional Training",
+    "authors": [
+      "Alejandro Rodríguez-Ramos",
+      "Javier Rodríguez Vázquez",
+      "Carlos Sampedro",
+      "Pascual Campoy"
+    ],
+    "venue": "IEEE Access",
+    "volume": "8",
+    "pages": "124451–124466",
+    "doi": "10.1109/ACCESS.2020.3006191",
+    "links": {
+      "pdf": "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9130680",
+      "video": "https://vimeo.com/426725929"
+    },
+    "date": "2020-06-01",
+    "abstract": "Recent object detection studies have been focused on video sequences, mostly due to the increasing demand of industrial applications. Although single-image architectures achieve remarkable results in terms of accuracy, they do not take advantage of particular properties of the video sequences and usually require high parallel computational resources, such as desktop GPUs. In this work, an inattentional framework is proposed, where the object context in video frames is dynamically reused in order to reduce the computation overhead. The context features corresponding to keyframes are fused into a synthetic feature map, which is further refined using temporal aggregation with ConvLSTMs. Furthermore, an inattentional policy has been learned to adaptively balance the accuracy and the amount of context reused. The inattentional policy has been learned under the reinforcement learning paradigm, and using our novel reward-conditional training scheme, which allows for policy training over a whole distribution of reward functions and enables the selection of a unique reward function at inference time. Our framework shows outstanding results on platforms with reduced parallelization capabilities, such as CPUs, achieving an average latency reduction up to 2.09×, and obtaining FPS rates similar to their equivalent GPU platform, at the cost of a 1.11× mAP reduction."
+  },
+  {
+    "slug": "skyeye_mbzirc20",
+    "type": "inproceedings",
+    "year": 2020,
+    "month": "February",
+    "title": "The SkyEye Team Participation in the 2020 Mohamed Bin Zayed International Robotics Challenge",
+    "authors": [
+      "Ramón A. Suárez Fernández",
+      "Alejandro Rodríguez-Ramos",
+      "Adrián Alvarez-Fernandez",
+      "Javier Rodríguez Vázquez",
+      "Hriday Bavle",
+      "Liang Lu",
+      "Miguel Fernández-Cortizas",
+      "Alberto Rodelgo",
+      "José Antonio Cobano",
+      "David Alejo",
+      "Domingo Acevedo",
+      "Rafael Rey",
+      "Simón Martínez-Rozas",
+      "Martin Molina",
+      "Luis Merino",
+      "Fernando Caballero",
+      "Pascual Campoy"
+    ],
+    "venue": "Mohamed Bin Zayed International Robotics Challenge Symposium, Abu Dhabi",
+    "links": {
+      "project": "/project/mbzirc/",
+      "video": "https://vimeo.com/399137661"
+    },
+    "date": "2020-02-26",
+    "abstract": "A system report describing the hardware and software developed by the SkyEye team for autonomous aerial and ground-robot tasks in MBZIRC 2020, including perception, state estimation, planning, and control."
+  },
+  {
+    "slug": "autonomous_navigation_imav19",
+    "type": "inproceedings",
+    "year": 2019,
+    "month": "September",
+    "title": "Autonomous Navigation in Dynamic Environments Using Monocular Vision",
+    "authors": [
+      "Liang Lu",
+      "Javier Rodríguez Vázquez",
+      "Adrián Carrió",
+      "Pascual Campoy"
+    ],
+    "venue": "11th International Micro Air Vehicle Competition and Conference (IMAV)",
+    "pages": "132–137",
+    "links": {
+      "pdf": "https://www.imavs.org/papers/2019/17.pdf",
+      "source": "https://www.imavs.org/category/proceedings/"
+    },
+    "date": "2019-09-29",
+    "abstract": "An autonomous navigation strategy for multirotor UAVs in dynamic environments using monocular vision. It combines YOLOv3 obstacle detection, iterative PnP pose estimation, receding-horizon trajectory planning, and model-predictive control."
+  },
+  {
+    "slug": "semanticsegmentation_access19",
+    "type": "article",
+    "year": 2019,
+    "month": "June",
+    "title": "Deep Learning-Based System for Automatic Recognition and Diagnosis of Electrical Insulator Strings",
+    "authors": [
+      "Carlos Sampedro",
+      "Javier Rodríguez Vázquez",
+      "Alejandro Rodríguez-Ramos",
+      "Adrián Carrió",
+      "Pascual Campoy"
+    ],
+    "venue": "IEEE Access",
+    "volume": "7",
+    "pages": "101283–101308",
+    "doi": "10.1109/ACCESS.2019.2931144",
+    "links": {
+      "pdf": "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=8772209",
+      "video": "https://vimeo.com/318826658"
+    },
+    "date": "2019-06-25",
+    "abstract": "This paper presents a complete system for automatic recognition and the diagnosis of electrical insulator strings which efficiently combines different deep learning-based components to build a versatile solution to the automation problem of the power line inspection process. To this aim, the proposed system integrates one component responsible for insulator string segmentation and two components in charge of its diagnosis. The insulator string segmentation component consists of a novel fully convolutional network (FCN) architecture, termed Up-Net, which enhances the capabilities of the state-of-the-art U-Net network by introducing new skip connections at certain levels of the architecture. Furthermore, we propose a second variant of the Up-Net network by training it within a generative adversarial network (GAN) framework. The capabilities of the proposed Up-Net variants are incremented by the application of data augmentation and transfer learning techniques, achieving accurate segmentation of the insulator string elements (i.e., discs and caps). Regarding the insulator string diagnosis, we design a convolutional neural network (CNN) which takes as input the mask generated by the insulator string segmentation component and is capable of identifying the absence of a variable number of discs. The second diagnosis component consists of a novel strategy which integrates a Siamese convolutional neural network (SCNN) designed for modeling the similarity between adjacent discs and allowing the detection of several types of disc defects using the same model. The proposed system has been extensively evaluated in several video sequences from real aerial inspections of high-voltage insulators, showing robust insulator recognition and diagnosis capabilities."
+  },
+  {
+    "slug": "laser_collision_icuas19",
+    "type": "inproceedings",
+    "year": 2019,
+    "month": "January",
+    "title": "Laser-Based Collision Avoidance and Reactive Navigation Using RRT* and Signed Distance Field for Multirotor UAVs",
+    "authors": [
+      "Liang Lu",
+      "Carlos Sampedro",
+      "Javier Rodríguez Vázquez",
+      "Pascual Campoy"
+    ],
+    "venue": "2019 International Conference on Unmanned Aircraft Systems (ICUAS)",
+    "doi": "10.1109/ICUAS.2019.8798124",
+    "links": {
+      "source": "https://oa.upm.es/64574/"
+    },
+    "date": "2019-01-01",
+    "abstract": "A laser-based method for collision avoidance and reactive navigation in multirotor UAVs, combining RRT* planning with a signed distance field representation of the environment."
+  }
+]
