@@ -45,19 +45,6 @@
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
   }
 
-  /* ---- hero figure: highlight the remembered cue ---- */
-  var fig = document.querySelector('.hero-fig');
-  if (fig) {
-    var controls = fig.querySelector('.fig-controls');
-    var hl = fig.querySelector('.hl-btn');
-    if (controls) controls.hidden = false;
-    if (hl) hl.addEventListener('click', function () {
-      var on = hl.getAttribute('aria-pressed') !== 'true';
-      hl.setAttribute('aria-pressed', on ? 'true' : 'false');
-      fig.classList.toggle('is-highlighted', on);
-    });
-  }
-
   /* ---- publication catalogue filters ---- */
   var form = document.getElementById('pub-filters');
   if (form) {

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-labelledby="material-appearance-title material-appearance-desc">
+  <title id="material-appearance-title">Estimating material appearance from a single scan</title>
+  <desc id="material-appearance-desc">A schematic shows how incident light can reflect from a textile or transmit through it.</desc>
+  <defs>
+    <pattern id="weave" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 5h18M0 13h18" stroke="var(--rule, #3A3730)" stroke-width="3"/>
+      <path d="M5 0v18m8-18v18" stroke="var(--muted, #ABA597)" stroke-width="2"/>
+    </pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0l8 4-8 4z" fill="var(--text, #ECE7DC)"/>
+    </marker>
+  </defs>
+  <rect width="720" height="380" fill="var(--surface, #1E1D19)"/>
+  <text x="36" y="52" fill="var(--text, #ECE7DC)" font-family="system-ui, sans-serif" font-size="25" font-weight="600">Material appearance from one scan</text>
+  <rect x="91" y="190" width="538" height="35" rx="2" fill="url(#weave)" stroke="var(--muted, #ABA597)"/>
+  <g fill="none" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M230 103l124 84" stroke="var(--text, #ECE7DC)"/>
+    <path d="M358 187l122-84" stroke="var(--teal, #5CC2B5)"/>
+    <path d="M359 227l108 78" stroke="var(--rust, #DE8F63)" stroke-dasharray="7 5"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="17">
+    <text x="116" y="106" fill="var(--text, #ECE7DC)">Incident light</text>
+    <text x="494" y="106" fill="var(--teal, #5CC2B5)">Reflectance</text>
+    <text x="480" y="311" fill="var(--rust, #DE8F63)">Transmittance</text>
+    <text x="96" y="250" fill="var(--muted, #ABA597)">Textile</text>
+  </g>
+</svg>

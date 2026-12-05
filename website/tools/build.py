@@ -23,7 +23,7 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from hero import hero_svg, legend_html  # noqa: E402
+from hero import hero_svg  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "javierrodriguezvazquez.es"
@@ -32,13 +32,13 @@ ME = "Javier Rodríguez Vázquez"
 YEAR_NOW = 2026
 
 LINKEDIN = "https://www.linkedin.com/in/francisco-javier-rodriguez-vazquez-b1a764124"
-SCHOLAR = "https://scholar.google.es/citations?hl=en&user=t1l1vIQAAAAJ"
+SCHOLAR = "https://scholar.google.com/citations?hl=en&user=t1l1vIQAAAAJ"
 ORCID = "https://orcid.org/0000-0003-0305-7806"
+ARQUIMEA = "https://www.arquimea.com/es/imasd/research-center/"
 
 # image files looked up in assets/img/ (placeholders are used until they exist)
 IMAGES = {
     "portrait": "portrait.jpg",
-    "plants": "remotesensing-15-01700-g001.jpg",
     "mbzirc": "mbzirc.jpg",
 }
 
@@ -84,7 +84,8 @@ def sec_label(kind, text):
 
 
 NAV = [("Research", "/#research", "01"), ("Selected Work", "/#work", "02"),
-       ("Publications", "/publication/", "/publication/"), ("Experience", "/#experience", "03")]
+       ("Experience", "/#experience", "03"), ("Publications", "/publication/", "/publication/"),
+       ("Contact", "/#contact", "04")]
 
 
 def page(title, description, path, body, current=None, metadata=""):
@@ -257,6 +258,7 @@ def pub_page(p):
     btns = "".join(
         f'<a class="btn {"btn-primary" if i == 0 else "btn-ghost"} btn-sm" href="{e(h)}">{l}</a>' for i, (l, h) in enumerate(links))
     bib = bibtex(p)
+    thesis_section = thesis_papers("h2") if p["slug"] == "phd_thesis24" else ""
     body = f"""
 <div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/publication/">Publications</a> <span aria-hidden="true">/</span> <span aria-current="page">{p['year']}</span></nav>
@@ -267,6 +269,7 @@ def pub_page(p):
 <p class="venue"><em>{e(venue_text(p))}</em></p>
 <div class="actions">{btns}</div>
 {('<section class="bib"><h2>Abstract</h2><p class="prose" style="margin-top:12px">' + e(p['abstract']) + '</p></section>') if p.get('abstract') else ''}
+{thesis_section}
 <section class="bib" aria-labelledby="bib-h">
 <h2 id="bib-h">Cite</h2>
 <pre id="bib-{p['slug']}">{e(bib)}</pre>
@@ -288,42 +291,91 @@ def pub_page(p):
 
 # ------------------------------------------------------------------ homepage
 
+def thesis_papers(heading="h4"):
+    return f"""
+<section class="thesis-papers" aria-labelledby="thesis-papers-h">
+<{heading} id="thesis-papers-h">The three thesis papers</{heading}>
+<ul>
+<li><a href="/publication/zenithal_neuralnetworks22/">Zenithal isotropic object counting by localization using adversarial training</a>
+<span class="paper-venue">Neural Networks · 2022</span>
+<p>I introduced a method that learns to locate and count objects in overhead images using a single point per object and adversarial training.</p></li>
+<li><a href="/publication/domainadaptation_remotesensing23/">Overcoming Domain Shift in Neural Networks for Accurate Plant Counting in Aerial Images</a>
+<span class="paper-venue">Remote Sensing · 2023</span>
+<p>I designed the methodology to adapt a plant-counting model to aerial images from a new domain using unlabeled target data.</p></li>
+<li><a href="/publication/realtime_sensors23/">Real-Time Object Detection for Autonomous Solar Farm Inspection via UAVs</a>
+<span class="paper-venue">Sensors · 2024</span>
+<p>I designed the keypoint-based detection methodology and analysed the results. Our team evaluated the approach in real UAV inspection flights.</p></li>
+</ul>
+</section>"""
+
+
+def research_figure(filename, caption):
+    svg = (ROOT / "assets" / "img" / filename).read_text(encoding="utf-8")
+    return f'<figure class="fig research-art">{svg}<figcaption>{e(caption)}</figcaption></figure>'
+
+
+def profile_metadata(description):
+    profile = {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": SITE + "/",
+        "mainEntity": {
+            "@type": "Person",
+            "@id": SITE + "/#hero-name",
+            "name": ME,
+            "alternateName": "Francisco Javier Rodríguez Vázquez",
+            "url": SITE + "/",
+            "description": description,
+            "jobTitle": "Principal Researcher in Artificial Intelligence",
+            "worksFor": {"@type": "Organization", "name": "ARQUIMEA Research Center", "url": ARQUIMEA},
+            "image": SITE + "/assets/img/portrait.jpg",
+            "sameAs": [LINKEDIN, SCHOLAR, ORCID],
+            "knowsAbout": ["Generalizable autonomy", "Embodied AI", "World models",
+                           "Agent memory", "Robot learning", "Computer vision", "UAV perception"],
+        },
+    }
+    return (
+        f'<meta property="og:image" content="{SITE}/assets/img/portrait.jpg">\n'
+        f'<meta property="og:image:alt" content="Portrait of {e(ME)}">\n'
+        f'<script type="application/ld+json">{json.dumps(profile, ensure_ascii=False)}</script>'
+    )
+
+
 def homepage():
     portrait = (f'<img class="portrait" src="/assets/img/{IMAGES["portrait"]}" alt="Portrait of {ME}" width="64" height="64">'
                 if img_exists("portrait") else
                 f'<!-- TODO: add assets/img/{IMAGES["portrait"]} --><span class="portrait" aria-hidden="true"></span>')
-    hero_fig = f"""
-<figure class="hero-fig">
-{hero_svg("row", "r", "svg-row")}
-{hero_svg("stack", "s", "svg-stack")}
-<figcaption>Conceptual illustration · UAV inspection</figcaption>
-{legend_html()}
-<div class="fig-bar">
-<div class="fig-controls" hidden>
-<button type="button" class="hl-btn" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Highlight what was remembered</button>
-</div>
-</div>
+    hero_fig = """
+<figure class="research-figure" aria-labelledby="research-figure-caption">
+<figcaption id="research-figure-caption">How should an agent use its experience?</figcaption>
+<svg class="memory-trace" viewBox="0 0 480 86" aria-hidden="true">
+  <path class="trace-rule" d="M25 67H455M25 67V36M115 67V51M240 67V51M355 67V51M455 67V36"/>
+  <path class="trace-past" d="M25 36C109 36 156 59 240 59S367 36 455 36"/>
+  <path class="trace-future" d="M240 59C316 59 365 23 455 15"/>
+  <circle cx="25" cy="36" r="4"/><circle cx="240" cy="59" r="4"/><circle cx="455" cy="36" r="4"/>
+</svg>
+<dl class="memory-horizons">
+  <div><dt>Right now</dt><dd>Keep the current task and observations in view.</dd></div>
+  <div><dt>Across episodes</dt><dd>Recall what happened in a similar situation.</dd></div>
+  <div><dt>Over a lifetime</dt><dd>Build knowledge and skills that transfer to new tasks.</dd></div>
+</dl>
+<p><strong>World models</strong> help the agent anticipate what could happen next and choose what to try.</p>
 </figure>"""
-
-    plants = figure("plants", "r-square", "https://www.mdpi.com/2072-4292/15/6/1700",
-                    "Figure 1 · Remote Sensing 15(6), 1700", "Open Figure 1 in the paper",
-                    "Figure 1. Domain gap between crop domains in a pineapple dataset: lighting, growth stage and soil change from field to field.",
-                    'Credit: Rodríguez Vázquez et al., <em>Remote Sensing</em> 15(6), 1700, 2023 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>',
-                    "Nine aerial photographs of pineapple fields showing differences in lighting, plant growth stage and soil colour.")
     mbzirc = figure("mbzirc", "r-3-2", "/assets/img/mbzirc.jpg",
                     "Field photograph · MBZIRC 2020", "Project page",
                     "SkyEye at MBZIRC 2020, Abu Dhabi.", "Source: my original MBZIRC project page",
                     "SkyEye team members posing together at the MBZIRC awards ceremony.")
     body = f"""
-<section class="hero" aria-labelledby="hero-name">
+<section id="about" class="hero" aria-labelledby="hero-name">
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<div class="id rise">{portrait}<div><h1 id="hero-name">{ME}</h1><p>Principal Researcher at ARQUIMEA Research Center</p></div></div>
-<p class="headline rise d1">How can a robot use what it has experienced to adapt to new situations and learn new skills?</p>
-<p class="intro rise d2">I lead research on Generalizable Autonomy at ARQUIMEA Research Center. I study what embodied agents should remember, when they should retrieve it, and how they can use it to change what they do. My background is in aerial robotics, with a focus on UAV perception.</p>
+<div class="id rise">{portrait}<div><h1 id="hero-name">{ME}</h1><p>Principal Researcher in AI · <a href="{ARQUIMEA}">ARQUIMEA Research Center</a></p></div></div>
+<p class="headline rise d1">General intelligence needs world models and memory across timescales.</p>
+<p class="intro rise d2">I lead research on Generalizable Autonomy. I want embodied agents to learn from experience, adapt when their environment changes, and acquire skills they can reuse.</p>
+<p class="hero-belief">I see large language models as powerful tools within a broader architecture. I believe world models and memory at multiple timescales are central to building more general intelligence.</p>
 <div class="actions rise d3">
-<a class="btn btn-primary" href="#work">Explore selected work <span class="arrow" aria-hidden="true">→</span></a>
-<a class="btn btn-ghost" href="/publication/">View all publications</a>
+<a class="btn btn-primary" href="{LINKEDIN}">Connect on LinkedIn</a>
+<a class="btn btn-ghost" href="#work">Explore selected work <span class="arrow" aria-hidden="true">→</span></a>
 </div>
 </div>
 {hero_fig}
@@ -335,8 +387,9 @@ def homepage():
 <div class="split">
 <div>{sec_label("research", "01 · Current research")}<h2 id="research-h" class="h2">Generalizable Autonomy</h2></div>
 <div>
-<p class="lead">I want robots to get better at handling unfamiliar situations through their own experience. My research asks how an embodied agent can build a memory it can organise, query and use throughout its operational life.</p>
-<p class="sub">My work in deep learning and onboard perception for UAVs showed me how much real-world conditions can vary. At ARQUIMEA Research Center, I lead a team investigating how agents can act on what they learn from that variation.</p>
+<p class="lead">How can a robot use what it has experienced to adapt to a new situation and learn a new skill?</p>
+<p class="sub">My research interests are embodied AI, world models, memory for autonomous agents, planning and robot learning. I am particularly interested in how an architecture can connect immediate observations, individual episodes and knowledge accumulated over time. My background in computer vision and onboard UAV perception grounds these questions in the constraints of physical robots.</p>
+<p class="sub">I also co-supervised a <a href="https://oa.upm.es/97775/">UPM master’s thesis on scene-graph representations for spatial reasoning with local language models</a>, a concrete example of my interest in how AI systems represent and reason about their surroundings.</p>
 </div>
 </div>
 <div class="qgrid">
@@ -352,20 +405,21 @@ def homepage():
 
 <section id="work" class="section" aria-labelledby="work-h">
 <div class="wrap">
+<div id="projects"></div>
 {sec_label("work", "02 · Selected work")}
 <h2 id="work-h" class="h2">Selected work</h2>
 
 <article class="work-row">
-{plants}
+{research_figure("thesis-perception.svg", "Schematic of the three contributions in my doctoral thesis.")}
 <div>
 <p class="meta">Doctoral thesis · Universidad Politécnica de Madrid · 2024</p>
 <h3><a href="/publication/phd_thesis24/">Adaptive learning for robotic perception</a></h3>
 <dl class="facts">
-<dt>Problem</dt><dd>Changes in light, crop stage and soil can make a model trained in one field less reliable in another. Annotating every new field is costly.</dd>
-<dt>My work</dt><dd>My doctoral research cut the labels a detector needs, using dot supervision instead of boxes, and adapted models to new domains without new labels. In <a href="/publication/domainadaptation_remotesensing23/">Overcoming Domain Shift in Neural Networks for Accurate Plant Counting in Aerial Images</a>, I developed the methodology and contributed to the software and analysis.</dd>
-<dt>Consult</dt><dd class="link-row"><a href="/publication/phd_thesis24/">Thesis page</a><a href="https://oa.upm.es/81506/">Full thesis (UPM)</a><a href="/publication/domainadaptation_remotesensing23/">Paper, Remote Sensing 2023</a></dd>
+<dt>Problem</dt><dd>Robotic perception systems need to learn from limited annotation, handle changes between training and deployment, and operate within the constraints of real platforms.</dd>
+<dt>My work</dt><dd>I addressed these problems through three first-author papers spanning object counting from points, adaptation to new aerial imaging domains, and real-time onboard perception for solar farm inspection.</dd>
+<dt>Consult</dt><dd class="link-row"><a href="/publication/phd_thesis24/">Thesis page</a><a href="https://oa.upm.es/81506/">Full thesis (UPM)</a></dd>
 </dl>
-<!-- TODO: add a Code link once github.com/cvar-upm/tropical_plant_counting_UDA releases the code -->
+{thesis_papers()}
 </div>
 </article>
 
@@ -383,27 +437,7 @@ def homepage():
 </article>
 
 <article class="work-row">
-<div class="work-evidence">
-<p class="meta">Sensors · 2024</p>
-<p><a href="https://www.mdpi.com/1424-8220/24/3/777">See the paper and field-trial figures</a></p>
-</div>
-<div>
-<p class="meta">CVAR–UPM · UAV inspection</p>
-<h3><a href="/publication/realtime_sensors23/">Onboard perception for solar farm inspection</a></h3>
-<dl class="facts">
-<dt>Problem</dt><dd>An inspection UAV needs to locate solar panels in real time from images captured in flight.</dd>
-<dt>My work</dt><dd>I designed the methodology for keypoint-based panel detection, contributed to the software, and analysed the results. Our team evaluated the method in real inspection flights.</dd>
-<dt>Consult</dt><dd class="link-row"><a href="/publication/realtime_sensors23/">Publication and citation</a><a href="https://www.mdpi.com/1424-8220/24/3/777">Open-access paper</a></dd>
-</dl>
-</div>
-</article>
-
-<article class="work-row">
-<div class="work-evidence">
-<p class="meta">Computers &amp; Graphics · 2025</p>
-<p><a href="https://www.mslab.es/projects/Delighting/contents/paper.pdf#page=2">See Figure 1 in the paper</a></p>
-<p class="muted">From one flatbed scan to estimated material properties and a rendered fabric.</p>
-</div>
+{research_figure("material-appearance.svg", "Conceptual schematic of light interacting with a textile.")}
 <div>
 <p class="meta">SEDDI · 2023–2024 · related publication 2025</p>
 <h3><a href="/publication/flatbed_scanner25/">Visual material understanding</a></h3>
@@ -411,12 +445,11 @@ def homepage():
 <dt>Problem</dt><dd>How a fabric reflects and transmits light usually takes a dedicated capture rig to measure. Can a single scan from an ordinary flatbed scanner be enough?</dd>
 <dt>My work</dt><dd>At SEDDI I worked on learning-based fabric digitisation and generative material modelling. I later co-authored the <a href="/publication/flatbed_scanner25/">2025 scanner paper</a> with ARQUIMEA Research Center as my published affiliation.</dd>
 <!-- TODO: confirm my specific contribution to the scanner paper -->
-<dt>Consult</dt><dd class="link-row"><a href="/publication/flatbed_scanner25/">Publication</a><a href="https://www.mslab.es/projects/Delighting/">Paper and supplementary materials</a></dd>
+<dt>Consult</dt><dd class="link-row"><a href="/publication/flatbed_scanner25/">Publication</a><a href="https://www.mslab.es/projects/Delighting/contents/paper.pdf#page=2">Figure 1 in the paper</a><a href="https://www.mslab.es/projects/Delighting/">Supplementary materials</a></dd>
 </dl>
 </div>
 </article>
 
-<p class="all-link"><a href="/publication/">View all publications <span class="arrow" aria-hidden="true">→</span></a></p>
 </div>
 </section>
 
@@ -425,25 +458,43 @@ def homepage():
 <div>
 {sec_label("experience", "03 · Experience")}
 <h2 id="exp-h" class="h2">Experience</h2>
-<p class="sub">PhD in Artificial Intelligence, Universidad Politécnica de Madrid, 2024.</p>
+<p class="sub">I have around a decade of experience across AI research, computer vision and autonomous systems, from developing perception for field robots to leading a research line.</p>
+<h3 class="education-heading">Education</h3>
+<ul class="education-list">
+<li><strong>PhD in Artificial Intelligence</strong><br>Universidad Politécnica de Madrid · 2024</li>
+<li><strong>MSc in Artificial Intelligence</strong><br>Universidad Politécnica de Madrid · 2017</li>
+<li><strong>MEng in Research in Systems Engineering and Computer Science</strong><br>Universidad de Cádiz · 2016</li>
+<li><strong>BSc in Computer Science</strong><br>Universidad de Cádiz · 2015</li>
+</ul>
 </div>
 <ol class="exp-list">
 <li class="exp"><p class="when">2024 — present</p><div>
-<h3>ARQUIMEA Research Center</h3>
+<h3><a href="{ARQUIMEA}">ARQUIMEA Research Center</a></h3>
 <ol class="steps">
 <li class="now"><strong>Principal Researcher</strong> · Generalizable Autonomy <span class="date">· Jan 2026</span></li>
-<li>Project Leader <span class="date">· Jun 2025</span></li>
+<li>Project Leader and Postdoctoral Researcher <span class="date">· Jun 2025</span></li>
 <li>Postdoctoral Researcher <span class="date">· May 2024</span></li>
 </ol>
-<p class="desc">I lead the Generalizable Autonomy research line and its team.</p>
+<p class="desc">I set the research direction, lead the team’s technical work and shape experiments on memory, world models and adaptation in embodied agents. My role spans research design, technical supervision and proposal development.</p>
 </div></li>
 <li class="exp"><p class="when">2023 — 2024</p><div><h3>SEDDI</h3><p class="role">Research Scientist</p>
-<p class="desc">I worked on learning-based fabric digitisation and generative material modelling.</p></div></li>
+<p class="desc">I worked on learning-based fabric digitisation and generative material modelling. I helped improve the neural network behind textura.ai, where image-based material capture had to work within a production workflow.</p></div></li>
 <li class="exp"><p class="when">2017 — 2023</p><div><h3>Computer Vision and Aerial Robotics Group, UPM</h3><p class="role">Research Scientist</p>
-<p class="desc">I developed deep-learning methods for onboard UAV perception, including real-time detection for infrastructure inspection and perception for SkyEye at MBZIRC 2020.</p></div></li>
+<p class="desc">I developed deep-learning methods for UAV perception, working with industry partners on infrastructure and solar farm inspection. I led perception for <a href="/project/mbzirc/">SkyEye at MBZIRC 2020</a> and published three first-author papers as part of my <a href="/publication/phd_thesis24/">doctoral research</a>.</p></div></li>
 <li class="exp"><p class="when">2014 — 2020</p><div><h3 style="font-size:18px">Earlier roles</h3>
-<p class="desc">Research Assistant, GFMC (UPM) · Research Assistant, Universidad de Cádiz · Consulting Intern, Altran</p></div></li>
+<p class="desc">I held research assistant roles at UPM’s GFMC group and Universidad de Cádiz, and a consulting internship at Altran. My work covered electron microscopy data, GPU computing, multiview vision and immersive manufacturing systems.</p></div></li>
 </ol>
+</div>
+</section>
+
+<section id="publications" class="section" aria-labelledby="publications-h">
+<div class="wrap split">
+<div><h2 id="publications-h" class="h2">Publications</h2></div>
+<div>
+<p class="lead">My published work covers deep learning, computer vision, aerial robotics and material appearance.</p>
+<p class="sub">Start with my <a href="/publication/phd_thesis24/">doctoral thesis</a>, my work with SkyEye on <a href="/publication/mbzirc_fieldrobotics20/">autonomous aerial robotics</a>, or the <a href="/publication/semanticsegmentation_access19/">study on visual inspection of power-line insulators</a>.</p>
+<p class="actions"><a class="btn btn-ghost" href="/publication/">Browse the full catalogue <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="{e(SCHOLAR)}">Google Scholar</a></p>
+</div>
 </div>
 </section>
 
@@ -451,19 +502,20 @@ def homepage():
 <div class="wrap split">
 <div>{sec_label("contact", "04 · Contact")}</div>
 <div>
-<h2 id="contact-h" class="contact-h">If you work on embodied agents, robot memory or perception in the field and see a collaboration, I would like to hear from you.</h2>
+<h2 id="contact-h" class="contact-h">Let’s talk about research roles and collaborations.</h2>
+<p class="sub">I’m interested in talking with teams working on embodied AI, world models, robot learning or adaptive autonomy. If you’re hiring for a research or technical leadership role, or exploring a joint research project, LinkedIn is the best way to reach me.</p>
 <ul class="contact-links">
-<li><a href="{LINKEDIN}">LinkedIn</a></li>
+<li><a class="btn btn-primary" href="{LINKEDIN}">Message me on LinkedIn</a></li>
 <li><a href="{e(SCHOLAR)}">Google Scholar</a></li>
 <li><a href="{ORCID}">ORCID</a></li>
 </ul>
 </div>
 </div>
 </section>"""
-    return page(f"{ME} · Principal Researcher, ARQUIMEA Research Center",
-                "How can a robot use what it has experienced to adapt to new situations and learn new skills? "
-                "Research on Generalizable Autonomy and lifelong memory for embodied agents.",
-                "/", body)
+    description = ("Javier Rodríguez Vázquez, Principal AI Researcher at ARQUIMEA Research Center. "
+                   "I study embodied AI, world models, agent memory and robot learning, with a background in UAV perception.")
+    return page(f"{ME} | Principal AI Researcher · Embodied AI and Autonomy",
+                description, "/", body, metadata=profile_metadata(description))
 
 
 # ------------------------------------------------------------------ project

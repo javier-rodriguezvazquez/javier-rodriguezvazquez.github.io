@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-labelledby="thesis-perception-title thesis-perception-desc">
+  <title id="thesis-perception-title">Three problems in adaptive robotic perception</title>
+  <desc id="thesis-perception-desc">Point annotations locate objects. Matching patterns under different lighting illustrate domain shift. Corner keypoints locate a solar panel.</desc>
+  <rect width="720" height="380" fill="var(--surface, #1E1D19)"/>
+  <g fill="var(--text, #ECE7DC)" font-family="system-ui, sans-serif">
+    <text x="36" y="52" font-size="24" font-weight="600">Adaptive learning for robotic perception</text>
+    <text x="36" y="82" font-size="15" fill="var(--muted, #ABA597)">Doctoral research · Universidad Politécnica de Madrid</text>
+  </g>
+  <g fill="var(--surface-2, #2A2823)" stroke="var(--rule, #3A3730)">
+    <rect x="36" y="115" width="202" height="174" rx="4"/>
+    <rect x="259" y="115" width="202" height="174" rx="4"/>
+    <rect x="482" y="115" width="202" height="174" rx="4"/>
+  </g>
+  <g fill="none" stroke="var(--muted, #ABA597)" stroke-width="2">
+    <circle cx="92" cy="174" r="13"/><circle cx="154" cy="162" r="12"/><circle cx="186" cy="216" r="14"/>
+    <circle cx="111" cy="237" r="15"/><circle cx="139" cy="204" r="10"/><circle cx="78" cy="217" r="10"/>
+  </g>
+  <g fill="var(--teal, #5CC2B5)">
+    <circle cx="92" cy="174" r="3.5"/><circle cx="154" cy="162" r="3.5"/><circle cx="186" cy="216" r="3.5"/>
+    <circle cx="111" cy="237" r="3.5"/><circle cx="139" cy="204" r="3.5"/><circle cx="78" cy="217" r="3.5"/>
+  </g>
+  <rect x="280" y="153" width="65" height="96" fill="var(--surface-2, #2A2823)"/>
+  <rect x="375" y="153" width="65" height="96" fill="var(--surface-2, #2A2823)"/>
+  <g fill="none" stroke-width="3">
+    <path d="M288 231l30-66m-18 71 30-66m-18 71 25-54" stroke="var(--teal, #5CC2B5)"/>
+    <path d="M383 231l30-66m-18 71 30-66m-18 71 25-54" stroke="var(--rust, #DE8F63)"/>
+    <path d="M352 200h16m-5-5 5 5-5 5" stroke="var(--text, #ECE7DC)" stroke-width="1.5"/>
+  </g>
+  <path d="M544 160h101l-22 85H521z" fill="var(--surface-2, #2A2823)" stroke="var(--teal, #5CC2B5)" stroke-width="2"/>
+  <path d="M536 188h102m-109 28h102m-54-56-22 85m56-85-22 85" fill="none" stroke="var(--muted, #ABA597)"/>
+  <g fill="var(--teal, #5CC2B5)"><circle cx="544" cy="160" r="4"/><circle cx="645" cy="160" r="4"/><circle cx="623" cy="245" r="4"/><circle cx="521" cy="245" r="4"/></g>
+  <g fill="var(--text, #ECE7DC)" font-family="system-ui, sans-serif" font-size="17" font-weight="550" text-anchor="middle">
+    <text x="137" y="321">Count from points</text>
+    <text x="360" y="321">Adapt across domains</text>
+    <text x="583" y="321">Detect panel corners</text>
+  </g>
+</svg>

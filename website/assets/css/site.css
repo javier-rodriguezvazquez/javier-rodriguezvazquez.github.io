@@ -218,8 +218,34 @@ a:hover .arrow { transform: translateX(4px); }
 .r-16-9 { aspect-ratio: 16 / 9; } .r-3-2 { aspect-ratio: 3 / 2; } .r-21-9 { aspect-ratio: 21 / 9; }
 .r-square { aspect-ratio: 1; }
 .r-square img { object-fit: contain; }
-.work-evidence { align-self: start; padding: 18px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); }
-.work-evidence p:last-child { margin-bottom: 0; }
+.hero-belief { color: var(--muted); max-width: 39em; }
+.research-figure { margin: 8px 0 0; padding: clamp(18px, 4vw, 36px); border: 1px solid var(--rule); border-radius: 5px; background: var(--surface); }
+.research-figure figcaption { color: var(--text); font-size: clamp(21px, 2.5vw, 30px); line-height: 1.2; font-weight: 600; }
+.memory-trace { display: block; width: 100%; margin: 12px 0; }
+.memory-trace path { fill: none; stroke-width: 1.5; }
+.memory-trace circle { fill: var(--teal); }
+.trace-rule { stroke: var(--rule); }
+.trace-past { stroke: var(--teal); }
+.trace-future { stroke: var(--rust); stroke-dasharray: 6 5; }
+.memory-horizons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.memory-horizons dt { font-weight: 600; }
+.memory-horizons dd { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.research-figure > p { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+.research-figure strong { color: var(--text); }
+.research-art svg { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 4px; }
+.thesis-papers { margin-top: 24px; }
+.thesis-papers h2, .thesis-papers h4 { margin: 0 0 8px; }
+.thesis-papers ul, .education-list { list-style: none; padding: 0; margin: 0; }
+.thesis-papers li { padding: 12px 0; border-top: 1px solid var(--rule); }
+.thesis-papers li > a { font-weight: 600; }
+.thesis-papers li > p { color: var(--muted); font-size: 14px; }
+.paper-venue { display: block; margin: 4px 0; color: var(--muted); font: 11px var(--mono); }
+.education-heading { font-size: 19px; margin-top: 24px; }
+.education-list li { margin-top: 12px; color: var(--muted); font-size: 14px; }
+.education-list strong { color: var(--text); }
+@media (max-width: 480px) {
+  .memory-horizons { grid-template-columns: 1fr; gap: 10px; }
+}
 .fig figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .fig .credit { font: 11.5px var(--mono); }
 .all-link { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--rule); font-size: 18px; font-weight: 600; }
