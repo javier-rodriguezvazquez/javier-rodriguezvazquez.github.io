@@ -218,20 +218,6 @@ a:hover .arrow { transform: translateX(4px); }
 .r-square { aspect-ratio: 1; }
 .r-square img { object-fit: contain; }
 .hero-belief, .hero-affiliation { color: var(--muted); max-width: 44em; }
-.neural-motif { display: block; width: 100%; height: auto; }
-.neural-motif path { fill: none; stroke-width: 1.4; }
-.neural-motif circle { fill: var(--surface); stroke: var(--muted); stroke-width: 1; }
-.motif-edges { stroke: var(--rule); }
-.motif-forward, .motif-return { stroke-dasharray: .22 .78; stroke-dashoffset: 1; opacity: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .motif-forward { stroke: var(--teal); animation: neural-pass 1.55s .25s ease-in-out; }
-  .motif-return { stroke: var(--rust); animation: neural-pass 1.55s 1.85s ease-in-out; }
-}
-@keyframes neural-pass {
-  0% { opacity: 0; stroke-dashoffset: 1; }
-  18%, 72% { opacity: .8; }
-  100% { opacity: 0; stroke-dashoffset: 0; }
-}
 .research-art svg { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 4px; }
 .thesis-papers { margin-top: 24px; }
 .thesis-papers h2, .thesis-papers h4 { margin: 0 0 8px; }
@@ -371,7 +357,6 @@ a:hover .arrow { transform: translateX(4px); }
   .hero { padding: 24px 0 40px; }
   .hero-grid, .split, .qgrid, .work-row, .project-top, .prose-row, .cards, .pubs-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .hero-grid { gap: 36px; }
-  .neural-motif { display: none; }
   .portrait { width: 48px; height: 48px; }
   .id h1 { font-size: 17px; }
   .id p { font-size: 12px; }

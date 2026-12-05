@@ -362,15 +362,7 @@ def homepage(pubs):
     portrait = (f'<img class="portrait" src="/assets/img/{IMAGES["portrait"]}" alt="Portrait of {ME}" width="64" height="64">'
                 if img_exists("portrait") else
                 f'<!-- TODO: add assets/img/{IMAGES["portrait"]} --><span class="portrait" aria-hidden="true"></span>')
-    neural_motif = """
-<svg class="neural-motif" viewBox="0 0 220 140" aria-hidden="true" focusable="false">
-  <path class="motif-edges" d="M24 42 110 24 196 70 110 70 24 42 110 116 196 70M24 98 110 24M24 98 110 70M24 98 110 116"/>
-  <path class="motif-forward" pathLength="1" d="M24 42 110 70 196 70"/>
-  <path class="motif-return" pathLength="1" d="M196 70 110 116 24 98"/>
-  <g><circle cx="24" cy="42" r="4"/><circle cx="24" cy="98" r="4"/>
-  <circle cx="110" cy="24" r="4"/><circle cx="110" cy="70" r="4"/>
-  <circle cx="110" cy="116" r="4"/><circle cx="196" cy="70" r="4"/></g>
-</svg>"""
+    network_art = (ROOT / "assets" / "img" / "signal-network.svg").read_text(encoding="utf-8").rstrip()
     mbzirc = figure("mbzirc", "r-3-2", "/assets/img/mbzirc.jpg",
                     "Field photograph · MBZIRC 2020", "Project page",
                     "SkyEye at MBZIRC 2020, Abu Dhabi.", "Source: my original MBZIRC project page",
@@ -390,7 +382,10 @@ def homepage(pubs):
 <a class="btn btn-ghost" href="{ORCID}">ORCID</a>
 </div>
 </div>
-{neural_motif}
+<div class="network-art">
+{network_art}
+<button type="button" class="network-control" aria-label="Pause network animation" hidden>Pause</button>
+</div>
 </div>
 </section>
 
@@ -530,8 +525,12 @@ def homepage(pubs):
 </section>"""
     description = ("Javier Rodríguez Vázquez, Principal AI Researcher at ARQUIMEA Research Center. "
                    "I study embodied AI, world models, agent memory and robot learning, with a background in UAV perception.")
+    network_assets = '''
+<link rel="stylesheet" href="/assets/css/network.css">
+<script src="/assets/js/network.js" defer></script>
+'''
     return page(f"{ME} | Principal AI Researcher · Embodied AI and Autonomy",
-                description, "/", body, metadata=profile_metadata(description))
+                description, "/", body, metadata=profile_metadata(description) + network_assets)
 
 
 # ------------------------------------------------------------------ project
