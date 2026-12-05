@@ -60,8 +60,6 @@ def img_exists(key):
 
 GLYPH_PATHS = {
     "research": ("M3 16 L17 11 L31 6", [(3, 16), (17, 11), (31, 6)]),
-    "work": ("M3 6 L17 19 L31 16", [(3, 6), (17, 19), (31, 16)]),
-    "experience": ("M3 6 L17 3 L31 6", [(3, 6), (17, 3), (31, 6)]),
     "contact": ("M3 16 L17 19 L31 16", [(3, 16), (17, 19), (31, 16)]),
 }
 NODES = [(3, 6), (3, 16), (17, 3), (17, 11), (17, 19), (31, 6), (31, 16)]
@@ -83,16 +81,15 @@ def sec_label(kind, text):
     return f'<p class="sec-label label">{glyph(kind)}<span>{e(text)}</span></p>'
 
 
-NAV = [("Research", "/#research", "01"), ("Selected Work", "/#work", "02"),
-       ("Experience", "/#experience", "03"), ("Publications", "/publication/", "/publication/"),
-       ("Contact", "/#contact", "04")]
+NAV = [("Research", "/#research"), ("Experience", "/#experience"),
+       ("Publications", "/#publications"), ("Projects", "/#work"), ("Contact", "/#contact")]
 
 
 def page(title, description, path, body, current=None, metadata=""):
     nav = "".join(
-        f'<li><a href="{href}"{" aria-current=" + chr(34) + "page" + chr(34) if label == current else ""}>'
-        f'{label} <span class="nav-num" aria-hidden="true">{num}</span></a></li>'
-        for label, href, num in NAV)
+        f'<li><a href="{href}"{" aria-current=" + chr(34) + "location" + chr(34) if label == current else ""}>'
+        f'{label}</a></li>'
+        for label, href in NAV)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -341,26 +338,39 @@ def profile_metadata(description):
     )
 
 
-def homepage():
+def selected_publications(pubs):
+    selected = {
+        "realtime_sensors23", "domainadaptation_remotesensing23", "zenithal_neuralnetworks22",
+        "mbzirc_fieldrobotics20", "innatention_access20", "semanticsegmentation_access19",
+    }
+    rows = []
+    for paper in pubs:
+        if paper["slug"] not in selected:
+            continue
+        url = f"/publication/{paper['slug']}/"
+        venue = e(venue_text(paper))
+        rows.append(f"""<li class="selected-paper">
+<span class="paper-year">{paper["year"]}</span>
+<div><h3><a href="{url}">{e(paper["title"])}</a></h3>
+<p class="paper-byline">{author_html(paper["authors"])}</p>
+<p class="paper-venue">{venue}</p></div>
+</li>""")
+    return "\n".join(rows)
+
+
+def homepage(pubs):
     portrait = (f'<img class="portrait" src="/assets/img/{IMAGES["portrait"]}" alt="Portrait of {ME}" width="64" height="64">'
                 if img_exists("portrait") else
                 f'<!-- TODO: add assets/img/{IMAGES["portrait"]} --><span class="portrait" aria-hidden="true"></span>')
-    hero_fig = """
-<figure class="research-figure" aria-labelledby="research-figure-caption">
-<figcaption id="research-figure-caption">How should an agent use its experience?</figcaption>
-<svg class="memory-trace" viewBox="0 0 480 86" aria-hidden="true">
-  <path class="trace-rule" d="M25 67H455M25 67V36M115 67V51M240 67V51M355 67V51M455 67V36"/>
-  <path class="trace-past" d="M25 36C109 36 156 59 240 59S367 36 455 36"/>
-  <path class="trace-future" d="M240 59C316 59 365 23 455 15"/>
-  <circle cx="25" cy="36" r="4"/><circle cx="240" cy="59" r="4"/><circle cx="455" cy="36" r="4"/>
-</svg>
-<dl class="memory-horizons">
-  <div><dt>Right now</dt><dd>Keep the current task and observations in view.</dd></div>
-  <div><dt>Across episodes</dt><dd>Recall what happened in a similar situation.</dd></div>
-  <div><dt>Over a lifetime</dt><dd>Build knowledge and skills that transfer to new tasks.</dd></div>
-</dl>
-<p><strong>World models</strong> help the agent anticipate what could happen next and choose what to try.</p>
-</figure>"""
+    neural_motif = """
+<svg class="neural-motif" viewBox="0 0 220 140" aria-hidden="true" focusable="false">
+  <path class="motif-edges" d="M24 42 110 24 196 70 110 70 24 42 110 116 196 70M24 98 110 24M24 98 110 70M24 98 110 116"/>
+  <path class="motif-forward" pathLength="1" d="M24 42 110 70 196 70"/>
+  <path class="motif-return" pathLength="1" d="M196 70 110 116 24 98"/>
+  <g><circle cx="24" cy="42" r="4"/><circle cx="24" cy="98" r="4"/>
+  <circle cx="110" cy="24" r="4"/><circle cx="110" cy="70" r="4"/>
+  <circle cx="110" cy="116" r="4"/><circle cx="196" cy="70" r="4"/></g>
+</svg>"""
     mbzirc = figure("mbzirc", "r-3-2", "/assets/img/mbzirc.jpg",
                     "Field photograph · MBZIRC 2020", "Project page",
                     "SkyEye at MBZIRC 2020, Abu Dhabi.", "Source: my original MBZIRC project page",
@@ -369,45 +379,91 @@ def homepage():
 <section id="about" class="hero" aria-labelledby="hero-name">
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<div class="id rise">{portrait}<div><h1 id="hero-name">{ME}</h1><p>Principal Researcher in AI · <a href="{ARQUIMEA}">ARQUIMEA Research Center</a></p></div></div>
-<p class="headline rise d1">General intelligence needs world models and memory across timescales.</p>
-<p class="intro rise d2">I lead research on Generalizable Autonomy. I want embodied agents to learn from experience, adapt when their environment changes, and acquire skills they can reuse.</p>
-<p class="hero-belief">I see large language models as powerful tools within a broader architecture. I believe world models and memory at multiple timescales are central to building more general intelligence.</p>
+<div class="id rise">{portrait}<div><h1 id="hero-name">{ME}</h1><p>AI researcher</p></div></div>
+<p class="headline rise d1">I study how autonomous systems can learn from experience.</p>
+<p class="intro rise d2">I’m interested in embodied AI, world models and agent memory. My research asks how an agent can use its memory efficiently, adapt when its environment changes, and build skills it can reuse in unfamiliar situations.</p>
+<p class="hero-belief">I believe the path to more general intelligence runs through architectures that combine world models with memory across timescales. Large language models are powerful tools within that broader architecture.</p>
+<p class="hero-affiliation">I’m currently a Principal Researcher at <a href="{ARQUIMEA}">ARQUIMEA Research Center</a>, where I lead the Generalizable Autonomy research line.</p>
 <div class="actions rise d3">
 <a class="btn btn-primary" href="{LINKEDIN}">Connect on LinkedIn</a>
-<a class="btn btn-ghost" href="#work">Explore selected work <span class="arrow" aria-hidden="true">→</span></a>
+<a class="btn btn-ghost" href="{e(SCHOLAR)}">Google Scholar</a>
+<a class="btn btn-ghost" href="{ORCID}">ORCID</a>
 </div>
 </div>
-{hero_fig}
+{neural_motif}
 </div>
 </section>
 
 <section id="research" class="section" aria-labelledby="research-h">
 <div class="wrap">
 <div class="split">
-<div>{sec_label("research", "01 · Current research")}<h2 id="research-h" class="h2">Generalizable Autonomy</h2></div>
+<div>{sec_label("research", "Current research")}<h2 id="research-h" class="h2">Generalizable Autonomy</h2></div>
 <div>
 <p class="lead">How can a robot use what it has experienced to adapt to a new situation and learn a new skill?</p>
-<p class="sub">My research interests are embodied AI, world models, memory for autonomous agents, planning and robot learning. I am particularly interested in how an architecture can connect immediate observations, individual episodes and knowledge accumulated over time. My background in computer vision and onboard UAV perception grounds these questions in the constraints of physical robots.</p>
-<p class="sub">I also co-supervised a <a href="https://oa.upm.es/97775/">UPM master’s thesis on scene-graph representations for spatial reasoning with local language models</a>, a concrete example of my interest in how AI systems represent and reason about their surroundings.</p>
+<p class="sub">I want agents to connect immediate observations with relevant past episodes and knowledge accumulated over time. I explore how those memories can inform planning and robot learning. My experience with computer vision and onboard UAV perception grounds these questions in the constraints of physical robots.</p>
 </div>
 </div>
 <div class="qgrid">
 <article class="q-card"><p class="tag">Q1 · RETAIN</p><h3>What should an agent keep from experience?</h3>
-<p>Experience is abundant; memory is not. I look at which observations, outcomes and failures are worth keeping, and how episodes can be grouped into higher-level memories that stay useful as the world and the agent change.</p></article>
+<p>I study which observations, outcomes and failures an agent can keep within a limited memory budget, and how it can consolidate episodes into knowledge that stays useful over time.</p></article>
 <article class="q-card"><p class="tag">Q2 · RETRIEVE</p><h3>When is a past observation relevant?</h3>
-<p>Two situations can look alike and need different actions, or look different and share the one cue that matters. I study how an agent decides that something it has lived through bears on what it faces now, and when it does not.</p></article>
+<p>I study how agents can retrieve an experience because it matters to the decision at hand, even when the new situation looks different.</p></article>
 <article class="q-card"><p class="tag">Q3 · ACT</p><h3>Reuse a skill, adapt it, or try a new one?</h3>
 <p>I explore how world models and planning could help an agent evaluate its options, and how robot learning could turn a successful new strategy into a reusable skill.</p></article>
 </div>
 </div>
 </section>
 
+<section id="experience" class="section" aria-labelledby="exp-h">
+<div class="wrap split">
+<div>
+<h2 id="exp-h" class="h2">Experience</h2>
+<p class="sub">I have around a decade of experience across AI research, computer vision and autonomous systems, from developing perception for field robots to leading a research line.</p>
+<h3 class="education-heading">Education</h3>
+<ul class="education-list">
+<li><strong>PhD in Artificial Intelligence</strong><br>Universidad Politécnica de Madrid · 2024</li>
+<li><strong>MSc in Artificial Intelligence</strong><br>Universidad Politécnica de Madrid · 2017</li>
+<li><strong>MEng in Research in Systems Engineering and Computer Science</strong><br>Universidad de Cádiz · 2016</li>
+<li><strong>BSc in Computer Science</strong><br>Universidad de Cádiz · 2015</li>
+</ul>
+</div>
+<ol class="exp-list">
+<li class="exp"><p class="when">2024 — present</p><div>
+<h3><a href="{ARQUIMEA}">ARQUIMEA Research Center</a></h3>
+<ol class="steps">
+<li class="now"><strong>Principal Researcher</strong> · Generalizable Autonomy <span class="date">· Jan 2026</span></li>
+<li>Project Leader and Postdoctoral Researcher <span class="date">· Jun 2025</span></li>
+<li>Postdoctoral Researcher <span class="date">· May 2024</span></li>
+</ol>
+<p class="desc">I set the research direction, lead the team’s technical work and shape experiments on memory, world models and adaptation in embodied agents. My role spans research design, technical supervision and proposal development.</p>
+</div></li>
+<li class="exp"><p class="when">2023 — 2024</p><div><h3>SEDDI</h3><p class="role">Research Scientist</p>
+<p class="desc">I worked on learning-based fabric digitisation and generative material modelling. I helped improve the neural network behind textura.ai, where image-based material capture had to work within a production workflow.</p></div></li>
+<li class="exp"><p class="when">2017 — 2023</p><div><h3>Computer Vision and Aerial Robotics Group, UPM</h3><p class="role">Research Scientist</p>
+<p class="desc">I developed deep-learning methods for UAV perception, working with industry partners on infrastructure and solar farm inspection. I led perception for <a href="/project/mbzirc/">SkyEye at MBZIRC 2020</a> and published three first-author papers as part of my <a href="/publication/phd_thesis24/">doctoral research</a>.</p></div></li>
+<li class="exp"><p class="when">2014 — 2020</p><div><h3 style="font-size:18px">Earlier roles</h3>
+<p class="desc">I held research assistant roles at UPM’s GFMC group and Universidad de Cádiz, and a consulting internship at Altran. My work covered electron microscopy data, GPU computing, multiview vision and immersive manufacturing systems.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section id="publications" class="section" aria-labelledby="publications-h">
+<div class="wrap split">
+<div>
+<h2 id="publications-h" class="h2">Selected publications</h2>
+<p class="sub">A selection of my work in adaptive perception, computer vision and autonomous aerial robotics.</p>
+<div class="actions"><a class="btn btn-ghost" href="/publication/">All publications <span aria-hidden="true">→</span></a></div>
+</div>
+<ol class="selected-papers">
+{selected_publications(pubs)}
+</ol>
+</div>
+</section>
+
 <section id="work" class="section" aria-labelledby="work-h">
 <div class="wrap">
 <div id="projects"></div>
-{sec_label("work", "02 · Selected work")}
-<h2 id="work-h" class="h2">Selected work</h2>
+<h2 id="work-h" class="h2">Projects</h2>
 
 <article class="work-row">
 {research_figure("thesis-perception.svg", "Schematic of the three contributions in my doctoral thesis.")}
@@ -450,57 +506,17 @@ def homepage():
 </div>
 </article>
 
-</div>
-</section>
-
-<section id="experience" class="section" aria-labelledby="exp-h">
-<div class="wrap split">
-<div>
-{sec_label("experience", "03 · Experience")}
-<h2 id="exp-h" class="h2">Experience</h2>
-<p class="sub">I have around a decade of experience across AI research, computer vision and autonomous systems, from developing perception for field robots to leading a research line.</p>
-<h3 class="education-heading">Education</h3>
-<ul class="education-list">
-<li><strong>PhD in Artificial Intelligence</strong><br>Universidad Politécnica de Madrid · 2024</li>
-<li><strong>MSc in Artificial Intelligence</strong><br>Universidad Politécnica de Madrid · 2017</li>
-<li><strong>MEng in Research in Systems Engineering and Computer Science</strong><br>Universidad de Cádiz · 2016</li>
-<li><strong>BSc in Computer Science</strong><br>Universidad de Cádiz · 2015</li>
-</ul>
-</div>
-<ol class="exp-list">
-<li class="exp"><p class="when">2024 — present</p><div>
-<h3><a href="{ARQUIMEA}">ARQUIMEA Research Center</a></h3>
-<ol class="steps">
-<li class="now"><strong>Principal Researcher</strong> · Generalizable Autonomy <span class="date">· Jan 2026</span></li>
-<li>Project Leader and Postdoctoral Researcher <span class="date">· Jun 2025</span></li>
-<li>Postdoctoral Researcher <span class="date">· May 2024</span></li>
-</ol>
-<p class="desc">I set the research direction, lead the team’s technical work and shape experiments on memory, world models and adaptation in embodied agents. My role spans research design, technical supervision and proposal development.</p>
-</div></li>
-<li class="exp"><p class="when">2023 — 2024</p><div><h3>SEDDI</h3><p class="role">Research Scientist</p>
-<p class="desc">I worked on learning-based fabric digitisation and generative material modelling. I helped improve the neural network behind textura.ai, where image-based material capture had to work within a production workflow.</p></div></li>
-<li class="exp"><p class="when">2017 — 2023</p><div><h3>Computer Vision and Aerial Robotics Group, UPM</h3><p class="role">Research Scientist</p>
-<p class="desc">I developed deep-learning methods for UAV perception, working with industry partners on infrastructure and solar farm inspection. I led perception for <a href="/project/mbzirc/">SkyEye at MBZIRC 2020</a> and published three first-author papers as part of my <a href="/publication/phd_thesis24/">doctoral research</a>.</p></div></li>
-<li class="exp"><p class="when">2014 — 2020</p><div><h3 style="font-size:18px">Earlier roles</h3>
-<p class="desc">I held research assistant roles at UPM’s GFMC group and Universidad de Cádiz, and a consulting internship at Altran. My work covered electron microscopy data, GPU computing, multiview vision and immersive manufacturing systems.</p></div></li>
-</ol>
-</div>
-</section>
-
-<section id="publications" class="section" aria-labelledby="publications-h">
-<div class="wrap split">
-<div><h2 id="publications-h" class="h2">Publications</h2></div>
-<div>
-<p class="lead">My published work covers deep learning, computer vision, aerial robotics and material appearance.</p>
-<p class="sub">Start with my <a href="/publication/phd_thesis24/">doctoral thesis</a>, my work with SkyEye on <a href="/publication/mbzirc_fieldrobotics20/">autonomous aerial robotics</a>, or the <a href="/publication/semanticsegmentation_access19/">study on visual inspection of power-line insulators</a>.</p>
-<p class="actions"><a class="btn btn-ghost" href="/publication/">Browse the full catalogue <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="{e(SCHOLAR)}">Google Scholar</a></p>
+<div class="supervision">
+<h3>Research supervision</h3>
+<p>I co-supervised Arturo Soto Ruedas’s UPM master’s thesis on how scene-graph representations affect spatial reasoning with local language models.</p>
+<p><a href="https://oa.upm.es/97775/">Read the master’s thesis</a></p>
 </div>
 </div>
 </section>
 
 <section id="contact" class="section" aria-labelledby="contact-h">
 <div class="wrap split">
-<div>{sec_label("contact", "04 · Contact")}</div>
+<div>{sec_label("contact", "Contact")}</div>
 <div>
 <h2 id="contact-h" class="contact-h">Let’s talk about research roles and collaborations.</h2>
 <p class="sub">I’m interested in talking with teams working on embodied AI, world models, robot learning or adaptive autonomy. If you’re hiring for a research or technical leadership role, or exploring a joint research project, LinkedIn is the best way to reach me.</p>
@@ -527,7 +543,7 @@ def project_mbzirc():
                    "SkyEye team members posing together at the MBZIRC awards ceremony.")
     body = f"""
 <div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/#work">Selected work</a> <span aria-hidden="true">/</span> <span aria-current="page">MBZIRC 2020</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/#work">Projects</a> <span aria-hidden="true">/</span> <span aria-current="page">MBZIRC 2020</span></nav>
 <div class="project-top">
 {photo}
 <div>
@@ -582,11 +598,11 @@ def project_mbzirc():
 <p class="small">Suárez Fernández, R. A., Rodríguez-Ramos, A., et al. <em>MBZIRC Symposium</em>, Abu Dhabi.</p>
 <p class="links"><a href="https://vimeo.com/399137661">Video</a><a href="/publication/skyeye_mbzirc20/cite.bib">Cite</a></p></article>
 </div>
-<p style="margin-top:36px"><a href="/#work">← Back to selected work</a></p>
+<p style="margin-top:36px"><a href="/#work">← Back to projects</a></p>
 </div></section>"""
     return page("UAV perception for MBZIRC 2020 · " + ME,
                 "Onboard perception for the SkyEye team's autonomous aerial robot at MBZIRC 2020.",
-                "/project/mbzirc/", body, current="Selected Work")
+                "/project/mbzirc/", body, current="Projects")
 
 
 def not_found():
@@ -621,7 +637,7 @@ def write(rel, text):
 def main():
     pubs = json.loads((ROOT / "data/publications.json").read_text(encoding="utf-8"))
     pubs.sort(key=lambda p: p["date"], reverse=True)
-    write("index.html", homepage())
+    write("index.html", homepage(pubs))
     write("publication/index.html", catalogue(pubs))
     for p in pubs:
         html_text, bib = pub_page(p)
